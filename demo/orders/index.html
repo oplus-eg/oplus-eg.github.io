@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>OPlus Orders</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#0b0d0f;--panel:#15181b;--card:#1f2327;--line:#363c42;--ink:#f3f5f6;--mute:#a9b2ba;--new:#ffb21a;--ok:#2fbf71;--bad:#ff6b5e}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Almarai,Tahoma,sans-serif;min-height:100dvh}
+h1,h2,h3,p{margin:0}button,input{font:inherit;color:inherit}[hidden]{display:none!important}
+button{min-height:48px;border:1.5px solid var(--line);background:none;border-radius:10px;padding:8px 16px;font-weight:700;cursor:pointer}button:hover{border-color:var(--mute)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.main{background:var(--ok);border-color:var(--ok);color:#04170c}.bad{color:var(--bad)}
+header{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}header img{width:44px;height:44px;border-radius:8px}header h1{font-size:19px;line-height:1.2}header p{color:var(--mute);font-size:14px}.sp{flex:1}
+#net{display:flex;align-items:center;gap:8px;font-size:15px}#net::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--ok)}#net.off::before{background:var(--bad)}
+.alert{background:var(--bad);color:#210300;font-weight:800;padding:12px 16px;text-align:center}.alert.soft{background:var(--new);color:#241600}
+.cols{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;padding:16px;align-items:start}
+.col>h2{font-size:18px;display:flex;justify-content:space-between;padding:0 4px 10px}.col>h2 b{font-variant-numeric:tabular-nums}.list{display:grid;gap:12px}
+.empty{color:var(--mute);border:1.5px dashed var(--line);border-radius:14px;padding:22px 16px;text-align:center}
+.o{background:var(--card);border-radius:14px;padding:16px;display:grid;gap:12px}.o.new{background:#33260a;outline:2px solid var(--new)}
+.o .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.o .t b{font-size:26px;line-height:1}.o .t span{color:var(--mute);font-size:15px}.o.new .t span,.late{color:var(--new)!important;font-weight:700}
+.o ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}.o li{display:grid;grid-template-columns:34px 1fr auto;font-size:17px}.o li b{font-size:18px}.o li small{grid-column:2/4;color:var(--mute);font-size:15px}
+.who{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:10px}.who a{color:inherit;font-weight:700}.who p{overflow-wrap:anywhere}
+.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:10px}.sum b{font-size:22px}
+.act{display:flex;flex-wrap:wrap;gap:8px}.act .main{flex:1 1 140px}.mins{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mins button{padding:6px 2px;background:var(--ok);border-color:var(--ok);color:#04170c;font-size:18px;min-height:56px}
+.o p.lbl{font-size:15px;color:var(--mute);margin-bottom:-6px}.note{background:#0005;border-radius:8px;padding:8px 12px;font-weight:700}
+.past{padding:0 16px 30px}.past summary{cursor:pointer;padding:12px 4px;font-weight:700}.past div{display:flex;gap:6px 18px;flex-wrap:wrap;border-top:1px solid var(--line);padding:10px 4px}.past div span:last-child{margin-inline-start:auto}
+.box{max-width:400px;margin:9vh auto;padding:24px 20px;display:grid;gap:16px}.box img{width:88px;border-radius:14px}.box h1{font-size:28px}.box label{display:grid;gap:6px;font-weight:700}.box input{background:var(--card);border:1.5px solid var(--line);border-radius:10px;min-height:50px;padding:10px 14px;direction:ltr;text-align:left}
+.err{color:var(--bad);font-weight:700}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px;width:min(420px,calc(100% - 32px))}dialog::backdrop{background:#000b}dialog form{display:grid;gap:10px}dialog h2{font-size:20px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}.sp{flex-basis:0}}
+</style></head><body>
+<form class="box" id="login" hidden><img src="logo.jpg" alt=""><div><h1>OPlus Orders</h1><p>ادخل بالحساب اللي استلمته من OPlus.</p></div>
+ <label>الإيميل<input id="email" type="email" autocomplete="username" required></label><label>كلمة السر<input id="pass" type="password" autocomplete="current-password" required></label>
+ <p class="err" id="lerr" role="alert"></p><button class="main" id="enter">دخول</button></form>
+<div class="box" id="gate" hidden><img src="logo.jpg" alt=""><div><h1 id="gshop"></h1><p>المتصفح بيمنع الصوت لحد ما تضغط. سيب الشاشة دي مفتوحة طول ما المحل شغال.</p></div><button class="main" id="begin">ابدأ الاستقبال</button><button id="out1">خروج</button></div>
+<div id="app" hidden>
+ <header><img src="logo.jpg" alt=""><div><h1 id="shop"></h1><p>OPlus Orders</p></div><span class="sp"></span><span id="net" role="status"></span><button id="pause"></button><button id="test">جرب الصوت</button><button id="out2">خروج</button></header>
+ <p class="alert" id="offline" role="alert" hidden>مفيش اتصال. الأوردرات الجديدة مش هتظهر لحد ما النت يرجع.</p>
+ <p class="alert soft" id="paused" hidden>الاستقبال واقف. الموقع مش بيقبل أوردرات جديدة.</p>
+ <p class="alert" id="fail" role="alert" hidden></p>
+ <main class="cols"><section class="col"><h2>جديد <b id="n0"></b></h2><div class="list" id="c0"></div></section><section class="col"><h2>بيتجهز <b id="n1"></b></h2><div class="list" id="c1"></div></section><section class="col"><h2>جاهز وفي الطريق <b id="n2"></b></h2><div class="list" id="c2"></div></section></main>
+ <details class="past"><summary id="ptitle"></summary><section id="plist"></section></details>
+</div>
+<dialog id="why"><form method="dialog"><h2 id="wtitle"></h2><p>الزبون هيشوف السبب.</p><div id="wlist" style="display:grid;gap:8px"></div><button value="">رجوع</button></form></dialog>
+<script src="../config.js"></script><script src="orders.js"></script>
+</body></html>
